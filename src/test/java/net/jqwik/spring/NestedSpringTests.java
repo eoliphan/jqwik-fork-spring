@@ -4,6 +4,7 @@ import java.util.*;
 
 import org.assertj.core.api.*;
 import org.mockito.*;
+import org.springframework.test.context.bean.override.mockito.*;
 import org.springframework.beans.factory.annotation.*;
 import org.springframework.test.context.*;
 
@@ -23,7 +24,7 @@ class NestedSpringTests {
 	@Autowired
 	MyBean myBean;
 
-	@Mock
+	@MockitoBean
 	List<String> mockList;
 
 	@BeforeContainer

@@ -1,3 +1,8 @@
+> **Unofficial fork.** Community fork of [jqwik-spring](https://github.com/jqwik-team/jqwik-spring) by its original authors,
+> licensed under EPL-2.0. It is not affiliated with or endorsed by the jqwik team.
+> It targets the [jqwik fork](https://github.com/eoliphan/jqwik-fork) (JUnit 6, Java 17) and uses
+> Maven group `io.github.eoliphan`. Java packages are unchanged.
+
 # jqwik Spring Support
 
 This project provides an extension to support testing of Spring and Spring-Boot applications with [jqwik](https://jqwik.net).

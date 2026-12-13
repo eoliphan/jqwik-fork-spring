@@ -6,6 +6,7 @@ import net.jqwik.api.*;
 import net.jqwik.api.lifecycle.*;
 import org.assertj.core.api.*;
 import org.mockito.*;
+import org.springframework.test.context.bean.override.mockito.*;
 import org.springframework.beans.factory.annotation.*;
 import org.springframework.test.context.*;
 
@@ -21,7 +22,7 @@ class SimpleSpringTests {
 	@Autowired
 	MyBean myBean;
 
-	@Mock
+	@MockitoBean
 	List<String> mockList;
 
 	@BeforeContainer

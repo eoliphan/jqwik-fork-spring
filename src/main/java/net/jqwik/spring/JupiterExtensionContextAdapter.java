@@ -61,6 +61,17 @@ class JupiterExtensionContextAdapter implements ExtensionContext {
 	}
 
 	@Override
+	public List<Class<?>> getEnclosingTestClasses() {
+		List<Class<?>> enclosing = new ArrayList<>();
+		Class<?> current = context.optionalContainerClass().map(Class::getEnclosingClass).orElse(null);
+		while (current != null) {
+			enclosing.add(0, current);
+			current = current.getEnclosingClass();
+		}
+		return enclosing;
+	}
+
+	@Override
 	public Optional<TestInstance.Lifecycle> getTestInstanceLifecycle() {
 		return Optional.empty();
 	}
@@ -103,7 +114,7 @@ class JupiterExtensionContextAdapter implements ExtensionContext {
 	}
 
 	@Override
-	public <T> Optional<T> getConfigurationParameter(String key, Function<String, T> transformer) {
+	public <T> Optional<T> getConfigurationParameter(String key, Function<? super String, ? extends T> transformer) {
 		return Optional.empty();
 	}
 
@@ -113,7 +124,22 @@ class JupiterExtensionContextAdapter implements ExtensionContext {
 	}
 
 	@Override
+	public void publishFile(String name, org.junit.jupiter.api.MediaType mediaType, org.junit.jupiter.api.function.ThrowingConsumer<java.nio.file.Path> action) {
+		throw new UnsupportedOperationException();
+	}
+
+	@Override
+	public void publishDirectory(String name, org.junit.jupiter.api.function.ThrowingConsumer<java.nio.file.Path> action) {
+		throw new UnsupportedOperationException();
+	}
+
+	@Override
 	public Store getStore(Namespace namespace) {
+		return new JupiterStoreAdapter(context);
+	}
+
+	@Override
+	public Store getStore(StoreScope scope, Namespace namespace) {
 		return new JupiterStoreAdapter(context);
 	}
 

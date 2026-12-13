@@ -3,7 +3,7 @@ package net.jqwik.spring.annotations;
 import net.jqwik.api.*;
 import net.jqwik.spring.*;
 import org.springframework.beans.factory.annotation.*;
-import org.springframework.boot.test.autoconfigure.web.servlet.*;
+import org.springframework.boot.webmvc.test.autoconfigure.*;
 import org.springframework.boot.test.context.*;
 import org.springframework.http.*;
 import org.springframework.test.web.servlet.*;

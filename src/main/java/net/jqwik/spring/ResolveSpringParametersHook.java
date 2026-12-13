@@ -7,6 +7,7 @@ import net.jqwik.api.*;
 import net.jqwik.api.lifecycle.*;
 import org.springframework.beans.factory.annotation.*;
 import org.springframework.context.*;
+import org.springframework.core.*;
 import org.springframework.test.context.*;
 import org.springframework.test.context.support.*;
 
@@ -34,8 +35,7 @@ class ResolveSpringParametersHook implements ResolveParameterHook {
 
 	private boolean isAutowirableConstructor(Parameter parameter) {
 		Executable executable = parameter.getDeclaringExecutable();
-		Class<?> testClass = executable.getDeclaringClass();
-		return TestConstructorUtils.isAutowirableConstructor(executable, testClass);
+		return TestConstructorUtils.isAutowirableConstructor(executable, SpringProperties::getProperty);
 	}
 
 	private static class SpringSupplier implements ParameterSupplier {

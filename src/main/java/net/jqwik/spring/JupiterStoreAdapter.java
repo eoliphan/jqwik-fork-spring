@@ -32,12 +32,22 @@ class JupiterStoreAdapter implements ExtensionContext.Store {
 	}
 
 	@Override
-	public <K, V> Object getOrComputeIfAbsent(K key, Function<K, V> defaultCreator) {
+	public <K, V> Object getOrComputeIfAbsent(K key, Function<? super K, ? extends V> defaultCreator) {
 		return get(key);
 	}
 
 	@Override
-	public <K, V> V getOrComputeIfAbsent(K key, Function<K, V> defaultCreator, Class<V> requiredType) {
+	public <K, V> Object computeIfAbsent(K key, Function<? super K, ? extends V> defaultCreator) {
+		return get(key);
+	}
+
+	@Override
+	public <K, V> V getOrComputeIfAbsent(K key, Function<? super K, ? extends V> defaultCreator, Class<V> requiredType) {
+		return get(key, requiredType);
+	}
+
+	@Override
+	public <K, V> V computeIfAbsent(K key, Function<? super K, ? extends V> defaultCreator, Class<V> requiredType) {
 		return get(key, requiredType);
 	}
 
